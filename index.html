@@ -11,18 +11,52 @@
 	<meta name="author" content="Naveenkumar B">
 
 	<meta name="google-site-verification" content="9ff56770219c22bb" />
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="https://sb-naveenkumar.github.io/MASTER-SITE/">
 
 	<meta name="description"
-		content="Naveenkumar B's Master Site: Professional portfolio featuring CarePlus Medical AI, Solution/24, and Big Tech Analytics. Live LeetCode Tracker (450+ Solved).">
+		content="Naveenkumar B's Master Site: B.Tech IT portfolio featuring ZIYA (Startup Plan), Auto Compiler, CarePlus Medical AI, VIPS.Tech Medinix Ai Internship, React &amp; Full-Stack engineering, and Big Tech Analytics.">
 	<meta name="keywords"
-		content="Naveenkumar B, Master Site, CarePlus AI, Solution/24, Java Developer, Python Developer, LeetCode Live Tracker, B.Tech IT Portfolio">
+		content="Naveenkumar B, Master Site, ZIYA Startup, Auto Compiler, Medinix Ai, VIPS.Tech, CarePlus AI, React Developer, Python Developer, Java Developer, Freelancer, LeetCode, B.Tech IT Portfolio">
 
+	<meta property="og:type" content="website">
 	<meta property="og:title" content="Naveenkumar B | Master Site">
 	<meta property="og:description"
-		content="Professional Portfolio featuring CarePlus Medical AI, high-performance software projects, and real-time LeetCode analytics (450+ Solved).">
-	<meta property="og:image" content="https://sb-naveenkumar.github.io/MASTER-SITE/images/portfolio-preview.jpg">
+		content="Portfolio featuring ZIYA (Startup Plan), Auto Compiler, CarePlus Medical AI, VIPS.Tech Medinix Ai Internship, React &amp; Full-Stack projects, and live LeetCode analytics.">
+	<meta property="og:image" content="https://sb-naveenkumar.github.io/MASTER-SITE/images/master.png">
 	<meta property="og:url" content="https://sb-naveenkumar.github.io/MASTER-SITE/">
 
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Naveenkumar B | Master Site">
+	<meta name="twitter:description"
+		content="Portfolio featuring ZIYA (Startup Plan), Auto Compiler, CarePlus Medical AI, VIPS.Tech Medinix Ai Internship, and verified Cambridge certifications.">
+	<meta name="twitter:image" content="https://sb-naveenkumar.github.io/MASTER-SITE/images/master.png">
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Person",
+		"name": "Naveenkumar B",
+		"url": "https://sb-naveenkumar.github.io/MASTER-SITE/",
+		"email": "mailto:naveenkumar.b.9009@gmail.com",
+		"telephone": "+916374793361",
+		"jobTitle": "Software Engineer & Freelance Developer",
+		"alumniOf": {
+			"@type": "CollegeOrUniversity",
+			"name": "Adhi College of Engineering and Technology"
+		},
+		"knowsAbout": ["Python", "Java", "React.js", "SQL", "Django", "Data Analytics", "Power BI", "Tableau", "Local LLMs", "Brain-Computer Interface"],
+		"sameAs": [
+			"https://github.com/SB-NAVEENKUMAR?tab=repositories",
+			"https://www.linkedin.com/in/naveenkumar-sb-716315305",
+			"https://www.freelancer.com/u/naveenkumarb9009?sb=t",
+			"https://leetcode.com/u/NAVEENKUMAR_SB/",
+			"https://www.instagram.com/always_love_in_all/"
+		]
+	}
+	</script>
+
+	<link rel="preload" as="image" href="images/bg_1.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -33,15 +67,10 @@
 	<link rel="stylesheet" href="css/magnific-popup.css">
 	<link rel="stylesheet" href="css/aos.css">
 	<link rel="stylesheet" href="css/ionicons.min.css">
-	<link rel="stylesheet" href="css/flaticon.css">
 	<link rel="stylesheet" href="css/icomoon.css">
 	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/fx-theme.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-	<!-- Animation Engine CDNs -->
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 	<style>
 		:root {
@@ -99,31 +128,7 @@
 			z-index: 9997;
 		}
 
-		/* Custom Dual Cursor */
-		.cursor {
-			width: 20px; height: 20px;
-			border: 1px solid var(--gold-accent);
-			border-radius: 50%;
-			position: fixed;
-			pointer-events: none;
-			z-index: 10000;
-			transition: transform 0.15s ease, background 0.2s ease;
-			mix-blend-mode: difference;
-		}
-		.cursor.hover {
-			transform: scale(2.2);
-			background: var(--gold-accent);
-			opacity: 0.25;
-		}
-		.cursor-dot {
-			width: 4px; height: 4px;
-			background: var(--gold-accent);
-			border-radius: 50%;
-			position: fixed;
-			pointer-events: none;
-			z-index: 10001;
-			box-shadow: 0 0 8px var(--gold-accent);
-		}
+		/* Custom dual cursor styles live in css/fx-theme.css */
 
 		/* Scroll Progress Bar */
 		.scroll-progress {
@@ -1275,12 +1280,12 @@
 		</div>
 	</section>
 
-	<!-- About Section (Cleaned Info List) -->
+	<!-- About Section (with GitHub Link) -->
 	<section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
 		<div class="container">
 			<div class="row d-flex">
 				<div class="col-md-6 col-lg-5 d-flex">
-					<div class="img-about img d-flex align-items-stretch">
+					<div class="img-about img d-flex align-items-stretch clip-reveal-frame">
 						<div class="overlay"></div>
 						<div class="img d-flex align-self-stretch align-items-center"
 							style="background-image:url(images/bg_1.png);">
@@ -1291,13 +1296,15 @@
 					<div class="row justify-content-start pb-3">
 						<div class="col-md-12 heading-section ftco-animate">
 							<h1 class="big">About</h1>
-							<h2 class="mb-4">About Me</h2>
+							<h2 class="mb-4 fx-reveal-title">About Me</h2>
 							<p>Your thoughts are directly proportional to your success &mdash; channeling analytical precision, software engineering, and continuous learning into high-impact solutions.</p>
 							<ul class="about-info mt-4 px-md-0 px-2">
 								<li class="d-flex"><span>Name:</span> <span>NAVEENKUMAR B</span></li>
-								<li class="d-flex"><span>Qualification:</span> <span>B.TECH - IT (CGPA: 8.68)</span></li>
+								<li class="d-flex"><span>Qualification:</span> <span>B.TECH - IT (CGPA: 8.76)</span></li>
 								<li class="d-flex"><span>Email:</span> <span>naveenkumar.b.9009@gmail.com</span></li>
 								<li class="d-flex"><span>Phone: </span> <span>+91 63747 93361 </span></li>
+								<li class="d-flex align-items-center"><span>GitHub: </span> <span><a href="https://github.com/SB-NAVEENKUMAR?tab=repositories" target="_blank" rel="noopener noreferrer" class="about-github-link"><i class="fab fa-github"></i> github.com/SB-NAVEENKUMAR</a></span></li>
+								<li class="d-flex align-items-center"><span>Freelancer: </span> <span><a href="https://www.freelancer.com/u/naveenkumarb9009?sb=t" target="_blank" rel="noopener noreferrer" class="about-github-link"><i class="fas fa-briefcase"></i> @naveenkumarb9009</a></span></li>
 							</ul>
 						</div>
 					</div>
@@ -1307,12 +1314,12 @@
 	</section>
 
 	<!-- Resume Section (Compact Styling) -->
-	<section class="ftco-section ftco-no-pb" id="resume-section">
+	<section class="ftco-section ftco-no-pb cv-auto" id="resume-section">
 		<div class="container">
 			<div class="row justify-content-center pb-4">
 				<div class="col-md-10 heading-section text-center ftco-animate">
 					<h1 class="big big-2">Resume</h1>
-					<h2 class="mb-4">Education &amp; Journey</h2>
+					<h2 class="mb-4 fx-reveal-title">Education &amp; Journey</h2>
 					<p>Building a solid foundation in Information Technology, Software Development, and Data Engineering.</p>
 				</div>
 			</div>
@@ -1322,7 +1329,7 @@
 						<span class="date">2024-2028</span>
 						<h2>B.TECH in Information Technology</h2>
 						<span class="position">Undergraduate Degree</span>
-						<p class="mt-3">Pursuing a comprehensive curriculum in IT focusing on software development, algorithms, and AI systems. | <strong>CGPA: 8.68</strong></p>
+						<p class="mt-3">Pursuing a comprehensive curriculum in IT focusing on software development, algorithms, and AI systems. | <strong>CGPA: 8.76</strong></p>
 					</div>
 				</div>
 
@@ -1349,19 +1356,19 @@
 	</section>
 
 	<!-- Skills Section (Categorized High-End Architecture) -->
-	<section class="ftco-section" id="skills-section">
+	<section class="ftco-section cv-auto" id="skills-section">
 		<div class="container">
 			<div class="row justify-content-center pb-4">
 				<div class="col-md-12 heading-section text-center ftco-animate">
 					<h1 class="big big-2">Skills</h1>
-					<h2 class="mb-4">Skills &amp; Technical Capabilities</h2>
-					<p>Categorized expertise across core programming, AI systems, data intelligence, and engineering tools.</p>
+					<h2 class="mb-4 fx-reveal-title">Skills &amp; Technical Capabilities</h2>
+					<p>Categorized expertise across core programming, React &amp; web systems, AI/data intelligence, and engineering tools.</p>
 				</div>
 			</div>
 
 			<div class="skills-cat-grid ftco-animate">
 				<!-- Category 1: Programming & Languages -->
-				<div class="skills-cat-card">
+				<div class="skills-cat-card bento-tilt">
 					<div class="skills-cat-header">
 						<i class="fas fa-laptop-code"></i>
 						<h3 class="skills-cat-title">Programming &amp; Core Languages</h3>
@@ -1376,7 +1383,7 @@
 				</div>
 
 				<!-- Category 2: AI & Data Intelligence -->
-				<div class="skills-cat-card">
+				<div class="skills-cat-card bento-tilt">
 					<div class="skills-cat-header">
 						<i class="fas fa-brain"></i>
 						<h3 class="skills-cat-title">AI &amp; Data Intelligence</h3>
@@ -1386,25 +1393,28 @@
 						<div class="skills-cat-pill"><i class="fas fa-robot"></i> Local LLMs (LM Studio)</div>
 						<div class="skills-cat-pill"><i class="fas fa-chart-bar"></i> Power BI</div>
 						<div class="skills-cat-pill"><i class="fas fa-chart-pie"></i> Tableau</div>
-						<div class="skills-cat-pill"><i class="fas fa-file-excel"></i> Advanced Excel</div>
+						<div class="skills-cat-pill"><i class="fas fa-file-excel"></i> Advanced Excel (Formulas &amp; Functions)</div>
 					</div>
 				</div>
 
 				<!-- Category 3: Full-Stack & Web Systems -->
-				<div class="skills-cat-card">
+				<div class="skills-cat-card bento-tilt">
 					<div class="skills-cat-header">
 						<i class="fas fa-layer-group"></i>
 						<h3 class="skills-cat-title">Full-Stack &amp; Web Systems</h3>
 					</div>
 					<div class="skills-pill-wrap">
+						<div class="skills-cat-pill"><i class="fab fa-react"></i> React.js</div>
+						<div class="skills-cat-pill"><i class="fas fa-cubes"></i> React Hooks &amp; State</div>
+						<div class="skills-cat-pill"><i class="fas fa-puzzle-piece"></i> Component-Driven UI</div>
 						<div class="skills-cat-pill"><i class="fab fa-html5"></i> HTML5 &amp; CSS3</div>
 						<div class="skills-cat-pill"><i class="fab fa-js"></i> JavaScript (ES6+)</div>
-						<div class="skills-cat-pill"><i class="fab fa-django"></i> Django Web Framework</div>
+						<div class="skills-cat-pill"><i class="fas fa-server"></i> Django Web Framework</div>
 					</div>
 				</div>
 
 				<!-- Category 4: Tools & Engineering -->
-				<div class="skills-cat-card">
+				<div class="skills-cat-card bento-tilt">
 					<div class="skills-cat-header">
 						<i class="fas fa-tools"></i>
 						<h3 class="skills-cat-title">Tools &amp; Systems Engineering</h3>
@@ -1420,51 +1430,86 @@
 		</div>
 	</section>
 
-	<!-- Projects Entrance Section (Dark Glassmorphism with Hover Image Reveal) -->
-	<section class="ftco-section" id="projects-section">
+	<!-- Projects Entrance Section (Dark Glassmorphism + Clip-Path Reveal + Featured Startup/Tool Cards) -->
+	<section class="ftco-section cv-auto" id="projects-section">
 		<div class="container">
 			<div class="row justify-content-center pb-4">
 				<div class="col-md-12 heading-section text-center ftco-animate">
 					<h1 class="big big-2">Projects</h1>
-					<h2 class="mb-4">Featured Projects Showcase</h2>
-					<p>High-impact engineering solutions in AI, Analytics, and Software Engineering.</p>
+					<h2 class="mb-4 fx-reveal-title">Featured Projects Showcase</h2>
+					<p>Startup innovations, offline developer tools, AI systems, analytics, and software engineering.</p>
 				</div>
 			</div>
 			
 			<div class="row justify-content-center">
 				<div class="col-md-10 ftco-animate">
-					<div class="entrance-card">
+					<div class="entrance-card clip-reveal-frame bento-tilt">
 						<div class="entrance-card-bg" style="background-image: url('images/VISUAL MANAGEMENT/CARE+/Screenshot (112).png');"></div>
 						<div class="entrance-card-content">
-							<div class="cert-badge mb-3"><i class="fas fa-cubes mr-1"></i> Engineering Portfolio</div>
+							<div class="cert-badge mb-3"><i class="fas fa-cubes mr-1"></i> Engineering &amp; Startup Portfolio</div>
 							<h3 style="font-size: 2rem; font-weight: 700; color: #FFF; margin-bottom: 12px;">
-								<a href="projects.html" target="_blank" style="color: #FFF; text-decoration: none;">Explore Projects &amp; Software Architecture</a>
+								<a href="projects.html" style="color: #FFF; text-decoration: none;">Explore All 9 Projects &amp; Architecture</a>
 							</h3>
-							<p style="color: #BBB; max-width: 620px; margin: 0 auto 22px; font-size: 0.95rem; line-height: 1.6;">
-								Discover CarePlus Medical AI, Big Tech Analytics, Solution/24, Library Management System, Enterprise Automation, and Logic Tools.
+							<p style="color: #BBB; max-width: 650px; margin: 0 auto 22px; font-size: 0.95rem; line-height: 1.6;">
+								Discover ZIYA (Startup Plan), Auto Compiler (Offline Smart Code Editor), CarePlus Medical AI, Big Tech Analytics, Solution/24, Library Management, and Logic Tools.
 							</p>
-							<a href="projects.html" target="_blank" class="btn btn-primary py-3 px-5" style="border-radius: 30px; font-weight: 600;">
+							<a href="projects.html" class="btn btn-primary py-3 px-5" style="border-radius: 30px; font-weight: 600;">
 								Open Projects Gallery <i class="fas fa-arrow-right ml-2"></i>
 							</a>
 						</div>
+					</div>
+
+					<!-- Direct Spotlight Cards: ZIYA & Auto Compiler -->
+					<div class="featured-mini-grid">
+						<a href="project-ziya.html" class="new-project-card bento-tilt" style="border-color: rgba(0, 229, 255, 0.32);">
+							<div class="new-project-number">01</div>
+							<div>
+								<div class="new-project-category" style="color: #00E5FF;">Startup Plan &bull; Hackathon 6.0</div>
+								<h3 class="new-project-title">ZIYA <span class="new-project-badge badge-startup">Startup</span></h3>
+								<p class="new-project-desc">
+									Real-time geofenced mobile framework prioritizing local MSME shops within 3 km with overflow work circulation, low commissions, and transparent escalation pricing.
+								</p>
+							</div>
+							<div class="new-project-tags">
+								<span class="new-project-tag" style="border-color: rgba(0,229,255,0.35); color: #00E5FF;">Flutter</span>
+								<span class="new-project-tag" style="border-color: rgba(0,229,255,0.35); color: #00E5FF;">PostGIS</span>
+								<span class="new-project-tag" style="border-color: rgba(0,229,255,0.35); color: #00E5FF;">MSME-First</span>
+							</div>
+						</a>
+
+						<a href="project-autocompiler.html" class="new-project-card bento-tilt" style="border-color: rgba(167, 139, 250, 0.34);">
+							<div class="new-project-number">02</div>
+							<div>
+								<div class="new-project-category" style="color: #c4b5fd;">Offline Compiler &bull; Smart Editor</div>
+								<h3 class="new-project-title">Auto Compiler <span class="new-project-badge badge-featured">New</span></h3>
+								<p class="new-project-desc">
+									An online-compiler experience that runs completely offline. Write your code with no manual setup or separate downloads &mdash; automatically analyzes, detects, compiles, and outputs results.
+								</p>
+							</div>
+							<div class="new-project-tags">
+								<span class="new-project-tag" style="border-color: rgba(167,139,250,0.4); color: #c4b5fd;">Offline Engine</span>
+								<span class="new-project-tag" style="border-color: rgba(167,139,250,0.4); color: #c4b5fd;">Auto-Detect</span>
+								<span class="new-project-tag" style="border-color: rgba(167,139,250,0.4); color: #c4b5fd;">Zero Setup</span>
+							</div>
+						</a>
 					</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- LeetCode Section (Matching User Screenshot Layout) -->
-	<section class="ftco-section" id="leetcode-section">
+	<!-- LeetCode Section -->
+	<section class="ftco-section cv-auto" id="leetcode-section">
 		<div class="container">
 			<div class="row justify-content-center pb-4">
 				<div class="col-md-12 heading-section text-center ftco-animate">
 					<h1 class="big big-2">LeetCode</h1>
-					<h2 class="mb-4 leetcode-title-cinematic">LEETCODE PROFILE</h2>
+					<h2 class="mb-4 leetcode-title-cinematic fx-reveal-title">LEETCODE PROFILE</h2>
 					<p>Real-time algorithmic problem solving performance &amp; analytics.</p>
 				</div>
 			</div>
 
-			<div class="leetcode-profile-card ftco-animate">
+			<div class="leetcode-profile-card bento-tilt ftco-animate">
 				<!-- Header Bar -->
 				<div class="leetcode-profile-header">
 					<div class="leetcode-profile-user">
@@ -1514,17 +1559,17 @@
 	</section>
 
 	<!-- NSS Environmental Leadership & Social Impact Section -->
-	<section class="ftco-section" id="impact-section" style="padding-top: 30px;">
+	<section class="ftco-section cv-auto" id="impact-section" style="padding-top: 30px;">
 		<div class="container">
 			<div class="row justify-content-center pb-4">
 				<div class="col-md-12 heading-section text-center ftco-animate">
 					<h1 class="big big-2">Impact</h1>
-					<h2 class="mb-4">NSS ENVIRONMENTAL LEADERSHIP &amp; SOCIAL IMPACT</h2>
+					<h2 class="mb-4 fx-reveal-title">NSS ENVIRONMENTAL LEADERSHIP &amp; SOCIAL IMPACT</h2>
 					<p>Leading large-scale environmental conservation, palm seed reforestation, and mini-forest creation across Tamil Nadu.</p>
 				</div>
 			</div>
 
-			<div class="nss-dashboard-card ftco-animate">
+			<div class="nss-dashboard-card bento-tilt ftco-animate">
 				<!-- Header Bar -->
 				<div class="nss-profile-header">
 					<div class="nss-profile-user">
@@ -1543,7 +1588,7 @@
 				<div class="nss-volunteer-strip">
 					<div class="nss-volunteer-left">
 						<a href="images/CERTIFICATES/nss_id_card.jpg" class="image-popup nss-id-thumb-wrap" title="Official NSS Volunteer Identity Card - NAVEENKUMAR B">
-							<img src="images/CERTIFICATES/nss_id_card.jpg" alt="NAVEENKUMAR B - NSS Volunteer ID Card" class="nss-id-thumb">
+							<img src="images/CERTIFICATES/nss_id_card.jpg" alt="NAVEENKUMAR B - NSS Volunteer ID Card" class="nss-id-thumb" loading="lazy" decoding="async">
 						</a>
 						<div>
 							<div class="nss-vol-name">NAVEENKUMAR B</div>
@@ -1562,7 +1607,7 @@
 				<!-- 4 Stat Boxes -->
 				<div class="nss-profile-stats">
 					<div class="nss-stat-box">
-						<div class="nss-stat-num" style="color: #00FF7F;">4.5 Lakhs+</div>
+						<div class="nss-stat-num" style="color: #00FF7F;">5.5 Lakhs+</div>
 						<div class="nss-stat-lbl">PALM SEEDS &amp; TREES</div>
 					</div>
 					<div class="nss-stat-box">
@@ -1589,30 +1634,30 @@
 		</div>
 	</section>
 
-	<!-- Certificates Entrance Section (Dark Glassmorphism with Hover Image Reveal) -->
-	<section class="ftco-section" id="certificates-section">
+	<!-- Certificates Entrance Section (Dark Glassmorphism with Clip-Path Reveal) -->
+	<section class="ftco-section cv-auto" id="certificates-section">
 		<div class="container">
 			<div class="row justify-content-center pb-4">
 				<div class="col-md-12 heading-section text-center ftco-animate">
 					<h1 class="big big-2">Achieve</h1>
-					<h2 class="mb-4">Certifications &amp; Credentials</h2>
-					<p>Validated achievements in Data Analytics, Python Engineering, and Industry Training.</p>
+					<h2 class="mb-4 fx-reveal-title">Certifications &amp; Credentials</h2>
+					<p>Verified achievements including VIPS.Tech (Medinix Ai) Internship, Cambridge (CIQ, UK), Brain-Computer Interfacing (BCI), Data Analytics, and NSS Leadership.</p>
 				</div>
 			</div>
 			
 			<div class="row justify-content-center">
 				<div class="col-md-10 ftco-animate">
-					<div class="entrance-card">
-						<div class="entrance-card-bg" style="background-image: url('images/CERTIFICATES/Data Analytics Bootcamp Certificate_page-0001.jpg');"></div>
+					<div class="entrance-card clip-reveal-frame bento-tilt">
+						<div class="entrance-card-bg" style="background-image: url('images/CERTIFICATES/Naveenkumar_CR641_certificate_page-0001.jpg');"></div>
 						<div class="entrance-card-content">
-							<div class="cert-badge mb-3"><i class="fas fa-award mr-1"></i> Verified Credentials</div>
+							<div class="cert-badge mb-3"><i class="fas fa-award mr-1"></i> 17 Verified Credentials</div>
 							<h3 style="font-size: 2rem; font-weight: 700; color: #FFF; margin-bottom: 12px;">
-								<a href="certificates.html" target="_blank" style="color: #FFF; text-decoration: none;">View Professional Certificates &amp; Industry Awards</a>
+								<a href="certificates.html" style="color: #FFF; text-decoration: none;">View Professional Certificates &amp; Internships</a>
 							</h3>
-							<p style="color: #BBB; max-width: 620px; margin: 0 auto 22px; font-size: 0.95rem; line-height: 1.6;">
-								Explore verified certifications in Data Analytics, Python Software Engineering, Advanced Excel, and NSS Environmental Leadership.
+							<p style="color: #BBB; max-width: 650px; margin: 0 auto 22px; font-size: 0.95rem; line-height: 1.6;">
+								VIPS.Tech (Medinix Ai) Internship &amp; Project Completion, Cambridge (CIQ, UK) Basics of Python &amp; MS Excel Formulas &amp; Functions, Brain-Computer Interfacing (BCI), Power BI, Tableau, and NSS State Awards.
 							</p>
-							<a href="certificates.html" target="_blank" class="btn btn-primary py-3 px-5" style="border-radius: 30px; font-weight: 600;">
+							<a href="certificates.html" class="btn btn-primary py-3 px-5" style="border-radius: 30px; font-weight: 600;">
 								View All Certificates &amp; Credentials <i class="fas fa-external-link-alt ml-2"></i>
 							</a>
 						</div>
@@ -1622,27 +1667,31 @@
 		</div>
 	</section>
 
-	<!-- Restored Original FTCO Freelance Section -->
-	<section class="ftco-section ftco-hireme img margin-top" id="freelance-section" style="background-image: url(images/bg_1.jpg)">
+	<!-- Freelance Availability Section (clickable, clean stacking) -->
+	<section class="ftco-section ftco-hireme img" id="freelance-section" style="background-image: url(images/bg_1.jpg)">
 		<div class="container">
 			<div class="row justify-content-center">
-				<div class="col-md-7 ftco-animate text-center">
-					<h2>I'm <span>Available</span> for freelancing</h2>
-					<p>Ready to build high-performance Python, Web, and Analytics solutions tailored to your requirements.</p>
-					<p class="mb-0"><a href="https://www.linkedin.com/in/naveenkumar-sb-716315305?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" target="_blank" rel="noopener noreferrer"
-							class="btn btn-primary py-3 px-5"><i class="fab fa-linkedin mr-2"></i>Hire me</a></p>
+				<div class="col-md-8 ftco-animate text-center">
+					<h2 class="fx-reveal-title">I'm <span>Available</span> for freelancing</h2>
+					<p>Ready to build high-performance Python, React, Web, and Analytics solutions tailored to your requirements.</p>
+					<div class="d-flex justify-content-center flex-wrap mt-4" style="gap: 14px; position: relative; z-index: 4;">
+						<a href="https://www.freelancer.com/u/naveenkumarb9009?sb=t" target="_blank" rel="noopener noreferrer"
+							class="btn btn-primary py-3 px-4"><i class="fas fa-briefcase mr-2"></i>Freelancer Profile</a>
+						<a href="https://www.linkedin.com/in/naveenkumar-sb-716315305?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" target="_blank" rel="noopener noreferrer"
+							class="btn btn-white btn-outline-white py-3 px-4"><i class="fab fa-linkedin mr-2"></i>Hire via LinkedIn</a>
+					</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
 	<!-- Contact Section (Compact Cards - Email, Phone, Instagram) -->
-	<section class="ftco-section contact-section ftco-no-pb" id="contact-section">
+	<section class="ftco-section contact-section ftco-no-pb cv-auto" id="contact-section">
 		<div class="container">
 			<div class="row justify-content-center mb-4 pb-3">
 				<div class="col-md-7 heading-section text-center ftco-animate">
 					<h1 class="big big-2">Contact</h1>
-					<h2 class="mb-4">Get In Touch</h2>
+					<h2 class="mb-4 fx-reveal-title">Get In Touch</h2>
 					<p>Feel free to reach out for collaborations, project inquiries, or engineering roles.</p>
 				</div>
 			</div>
@@ -1703,10 +1752,12 @@
 						<h2 class="ftco-heading-2">Connect &amp; Contact</h2>
 						<div class="block-23 mb-3">
 							<ul>
-								<li><a href="https://www.linkedin.com/in/naveenkumar-sb-716315305?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" target="_blank"><span class="icon icon-linkedin"></span><span class="text">LinkedIn Profile</span></a></li>
+								<li><a href="https://www.freelancer.com/u/naveenkumarb9009?sb=t" target="_blank" rel="noopener noreferrer"><span class="icon icon-briefcase"></span><span class="text">Freelancer (@naveenkumarb9009)</span></a></li>
+								<li><a href="https://github.com/SB-NAVEENKUMAR?tab=repositories" target="_blank" rel="noopener noreferrer"><span class="icon icon-github"></span><span class="text">GitHub Profile</span></a></li>
+								<li><a href="https://www.linkedin.com/in/naveenkumar-sb-716315305?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" target="_blank" rel="noopener noreferrer"><span class="icon icon-linkedin"></span><span class="text">LinkedIn Profile</span></a></li>
 								<li><a href="mailto:naveenkumar.b.9009@gmail.com"><span class="icon icon-envelope"></span><span class="text">naveenkumar.b.9009@gmail.com</span></a></li>
 								<li><a href="tel:+916374793361"><span class="icon icon-phone"></span><span class="text">+91 63747 93361</span></a></li>
-								<li><a href="https://www.instagram.com/always_love_in_all/?utm_source=qr&r=nametag" target="_blank"><span class="icon icon-instagram"></span><span class="text">always_love_in_all</span></a></li>
+								<li><a href="https://www.instagram.com/always_love_in_all/?utm_source=qr&r=nametag" target="_blank" rel="noopener noreferrer"><span class="icon icon-instagram"></span><span class="text">always_love_in_all</span></a></li>
 							</ul>
 						</div>
 					</div>
@@ -1720,129 +1771,30 @@
 		</div>
 	</footer>
 
-	<!-- Loader -->
-	<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
-			<circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
-			<circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
-				stroke="#F96D00" />
-		</svg></div>
+	<!-- Lightweight Three-Body Gold Loader -->
+	<div id="ftco-loader" class="show fullscreen">
+		<div class="three-body">
+			<div class="three-body__dot"></div>
+			<div class="three-body__dot"></div>
+			<div class="three-body__dot"></div>
+		</div>
+	</div>
 
-	<!-- Core Scripts -->
-	<script src="js/jquery.min.js"></script>
-	<script src="js/jquery-migrate-3.0.1.min.js"></script>
-	<script src="js/popper.min.js"></script>
-	<script src="js/bootstrap.min.js"></script>
-	<script src="js/jquery.easing.1.3.js"></script>
-	<script src="js/jquery.waypoints.min.js"></script>
-	<script src="js/jquery.stellar.min.js"></script>
-	<script src="js/owl.carousel.min.js"></script>
-	<script src="js/jquery.magnific-popup.min.js"></script>
-	<script src="js/aos.js"></script>
-	<script src="js/jquery.animateNumber.min.js"></script>
-	<script src="js/scrollax.min.js"></script>
-	<script src="js/enhancements.js"></script>
-	<script src="js/main.js"></script>
+	<!-- Deferred Core Scripts (non-blocking for fast mobile & tablet first paint) -->
+	<script src="js/jquery.min.js" defer></script>
+	<script src="js/popper.min.js" defer></script>
+	<script src="js/bootstrap.min.js" defer></script>
+	<script src="js/jquery.easing.1.3.js" defer></script>
+	<script src="js/jquery.waypoints.min.js" defer></script>
+	<script src="js/owl.carousel.min.js" defer></script>
+	<script src="js/jquery.magnific-popup.min.js" defer></script>
+	<script src="js/aos.js" defer></script>
+	<script src="js/enhancements.js" defer></script>
+	<script src="js/fx-engine.js" defer></script>
+	<script src="js/main.js" defer></script>
 
-	<!-- Animation & Live Tracker Engine Scripts -->
+	<!-- Live LeetCode Tracker Engine -->
 	<script>
-		// Custom Magnet Cursor Logic
-		const cursor = document.getElementById('cursor');
-		const cursorDot = document.getElementById('cursorDot');
-		let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
-
-		if (window.innerWidth > 968) {
-			document.addEventListener('mousemove', (e) => {
-				mouseX = e.clientX;
-				mouseY = e.clientY;
-				cursorDot.style.left = mouseX + 'px';
-				cursorDot.style.top = mouseY + 'px';
-			});
-
-			function animateCursor() {
-				cursorX += (mouseX - cursorX) * 0.15;
-				cursorY += (mouseY - cursorY) * 0.15;
-				cursor.style.left = (cursorX - 10) + 'px';
-				cursor.style.top = (cursorY - 10) + 'px';
-				requestAnimationFrame(animateCursor);
-			}
-			animateCursor();
-
-			const hoverTargets = document.querySelectorAll('a, button, .project, .resume-wrap, .skill-card-item, .lc-stat-box');
-			hoverTargets.forEach(el => {
-				el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-				el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-			});
-		}
-
-		// Scroll Progress Indicator
-		const scrollProgress = document.getElementById('scrollProgress');
-		window.addEventListener('scroll', () => {
-			const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-			const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-			const scrolled = (winScroll / height);
-			scrollProgress.style.transform = `scaleX(${scrolled})`;
-		});
-
-		// Three.js 3D Golden Particle Constellation Canvas
-		(function initThreeJS() {
-			const container = document.getElementById('canvas-container');
-			const scene = new THREE.Scene();
-			const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-			camera.position.z = 400;
-
-			const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-			renderer.setSize(window.innerWidth, window.innerHeight);
-			renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-			container.appendChild(renderer.domElement);
-
-			const particleCount = 1200;
-			const geometry = new THREE.BufferGeometry();
-			const positions = new Float32Array(particleCount * 3);
-
-			for (let i = 0; i < particleCount * 3; i += 3) {
-				positions[i] = (Math.random() - 0.5) * 1200;
-				positions[i + 1] = (Math.random() - 0.5) * 1200;
-				positions[i + 2] = (Math.random() - 0.5) * 1200;
-			}
-
-			geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
-			const material = new THREE.PointsMaterial({
-				color: 0xFFD700,
-				size: 2,
-				transparent: true,
-				opacity: 0.4,
-				blending: THREE.AdditiveBlending
-			});
-
-			const particleSystem = new THREE.Points(geometry, material);
-			scene.add(particleSystem);
-
-			let targetX = 0, targetY = 0;
-			document.addEventListener('mousemove', (e) => {
-				targetX = (e.clientX - window.innerWidth / 2) * 0.04;
-				targetY = (e.clientY - window.innerHeight / 2) * 0.04;
-			});
-
-			function animate() {
-				requestAnimationFrame(animate);
-				particleSystem.rotation.y += 0.0008;
-				particleSystem.rotation.x += 0.0004;
-
-				camera.position.x += (targetX - camera.position.x) * 0.05;
-				camera.position.y += (-targetY - camera.position.y) * 0.05;
-				camera.lookAt(scene.position);
-
-				renderer.render(scene, camera);
-			}
-			animate();
-
-			window.addEventListener('resize', () => {
-				camera.aspect = window.innerWidth / window.innerHeight;
-				camera.updateProjectionMatrix();
-				renderer.setSize(window.innerWidth, window.innerHeight);
-			});
-		})();
 
 		// Multi-Source Real-Time LeetCode Live Data Tracker Engine
 		const LC_BASELINE = {

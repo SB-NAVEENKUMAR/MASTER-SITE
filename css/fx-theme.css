@@ -1,0 +1,743 @@
+/* ==========================================================================
+   MASTER-SITE FX & Performance Theme
+   Selectively adapted from game-website-main:
+   - 3D Perspective Bento Tilt (desktop pointer: fine only)
+   - Animated 3D Word/Title Reveal (reduced-motion & mobile safe)
+   - Clip-Path Angled Card Reveal
+   - Magnetic Underline Navbar Links & Floating Glass Navbar
+   - Lightweight Three-Body Gold Loader
+   - Mobile / Tablet GPU & Memory Optimizations
+   ========================================================================== */
+
+:root {
+  --fx-gold: #FFD700;
+  --fx-gold-soft: rgba(255, 215, 0, 0.25);
+  --fx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fx-ease-nav: cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+
+/* ---------- 1. Floating Glass Navbar & Animated Underline ---------- */
+.ftco_navbar.scrolled.awake {
+  background: rgba(8, 8, 10, 0.88) !important;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+body.light-theme .ftco_navbar.scrolled.awake {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.ftco_navbar .nav-link span {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+.ftco_navbar .nav-link span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--fx-gold);
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.3s var(--fx-ease-nav);
+}
+
+.ftco_navbar .nav-link:hover span::after,
+.ftco_navbar .nav-item.active .nav-link span::after,
+.ftco_navbar .nav-link.active span::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+body.light-theme .ftco_navbar .nav-link span::after {
+  background: #c5a059;
+}
+
+/* ---------- 2. 3D Perspective Bento Tilt Cards ---------- */
+.bento-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.28s var(--fx-ease), box-shadow 0.35s ease, border-color 0.35s ease;
+  will-change: transform;
+}
+
+.bento-tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 215, 0, 0.14),
+    transparent 55%
+  );
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.bento-tilt:hover::after {
+  opacity: 1;
+}
+
+body.light-theme .bento-tilt::after {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(197, 160, 89, 0.18),
+    transparent 55%
+  );
+}
+
+/* Ensure touch devices never get sticky tilt/glow */
+@media (hover: none), (pointer: coarse), (max-width: 1024px) {
+  .bento-tilt {
+    transform: none !important;
+    will-change: auto;
+  }
+  .bento-tilt::after {
+    display: none;
+  }
+}
+
+/* ---------- 3. Selective Clip-Path Angled Reveal Frame ---------- */
+.clip-reveal-frame {
+  clip-path: polygon(2% 0%, 98% 2%, 100% 96%, 0% 100%);
+  transition: clip-path 0.6s var(--fx-ease), transform 0.45s var(--fx-ease), box-shadow 0.45s ease;
+}
+
+.clip-reveal-frame:hover,
+.clip-reveal-frame.is-inview {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+@media (max-width: 768px) {
+  .clip-reveal-frame {
+    clip-path: none;
+  }
+}
+
+/* ---------- 4. 3D Animated Section Heading Reveal ---------- */
+.fx-reveal-title {
+  perspective: 800px;
+}
+
+.fx-reveal-title .fx-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 22px, -30px) rotateX(-28deg);
+  transform-origin: 50% 100%;
+  transition: opacity 0.55s var(--fx-ease), transform 0.65s var(--fx-ease);
+  will-change: opacity, transform;
+}
+
+.fx-reveal-title.fx-visible .fx-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+}
+
+@media (max-width: 768px) {
+  .fx-reveal-title .fx-word {
+    transform: translate3d(0, 12px, 0);
+    will-change: auto;
+  }
+}
+
+/* ---------- 5. Lightweight Three-Body Gold Loader ---------- */
+#ftco-loader {
+  background-color: #070709;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+body.light-theme #ftco-loader {
+  background-color: #f8fafc;
+}
+
+.three-body {
+  --uib-size: 38px;
+  --uib-speed: 0.78s;
+  --uib-color: #FFD700;
+  position: relative;
+  display: inline-block;
+  height: var(--uib-size);
+  width: var(--uib-size);
+  animation: fx-spin calc(var(--uib-speed) * 2.5) infinite linear;
+}
+
+.three-body__dot {
+  position: absolute;
+  height: 100%;
+  width: 30%;
+}
+
+.three-body__dot::after {
+  content: '';
+  position: absolute;
+  height: 0%;
+  width: 100%;
+  padding-bottom: 100%;
+  background-color: var(--uib-color);
+  border-radius: 50%;
+}
+
+.three-body__dot:nth-child(1) {
+  bottom: 5%;
+  left: 0;
+  transform: rotate(60deg);
+  transform-origin: 50% 85%;
+}
+
+.three-body__dot:nth-child(1)::after {
+  bottom: 0;
+  left: 0;
+  animation: fx-wobble1 var(--uib-speed) infinite ease-in-out;
+  animation-delay: calc(var(--uib-speed) * -0.3);
+}
+
+.three-body__dot:nth-child(2) {
+  bottom: 5%;
+  right: 0;
+  transform: rotate(-60deg);
+  transform-origin: 50% 85%;
+}
+
+.three-body__dot:nth-child(2)::after {
+  bottom: 0;
+  left: 0;
+  animation: fx-wobble1 var(--uib-speed) infinite calc(var(--uib-speed) * -0.15) ease-in-out;
+}
+
+.three-body__dot:nth-child(3) {
+  bottom: -5%;
+  left: 0;
+  transform: translateX(116.666%);
+}
+
+.three-body__dot:nth-child(3)::after {
+  top: 0;
+  left: 0;
+  animation: fx-wobble2 var(--uib-speed) infinite ease-in-out;
+}
+
+@keyframes fx-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fx-wobble1 {
+  0%, 100% { transform: translateY(0%) scale(1); opacity: 1; }
+  50% { transform: translateY(-66%) scale(0.65); opacity: 0.8; }
+}
+
+@keyframes fx-wobble2 {
+  0%, 100% { transform: translateY(0%) scale(1); opacity: 1; }
+  50% { transform: translateY(66%) scale(0.65); opacity: 0.8; }
+}
+
+/* ---------- 6. Light Theme Consistency for Added/Updated Cards ---------- */
+body.light-theme .skills-cat-card,
+body.light-theme .new-project-card,
+body.light-theme .cert-pro-card,
+body.light-theme .entrance-card,
+body.light-theme .project-detail-panel {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(197, 160, 89, 0.35) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+body.light-theme .skills-cat-title,
+body.light-theme .new-project-title,
+body.light-theme .cert-card-title,
+body.light-theme .entrance-card-content h3 a,
+body.light-theme .project-detail-panel h2,
+body.light-theme .project-detail-panel h3,
+body.light-theme .project-detail-panel strong {
+  color: #0f172a !important;
+}
+
+body.light-theme .skills-cat-pill {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #1e293b;
+}
+
+body.light-theme .skills-cat-pill:hover {
+  background: rgba(197, 160, 89, 0.14);
+  color: #0f172a;
+}
+
+body.light-theme .new-project-desc,
+body.light-theme .cert-card-desc,
+body.light-theme .entrance-card-content p {
+  color: #475569 !important;
+}
+
+body.light-theme .new-project-number {
+  color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-theme .new-project-category,
+body.light-theme .new-project-tag,
+body.light-theme .cert-cat-pill {
+  color: #9a7200;
+  border-color: rgba(197, 160, 89, 0.45);
+}
+
+body.light-theme .contact-info .box {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+body.light-theme .contact-info .box h3 {
+  color: #0f172a;
+}
+
+/* ---------- 7. Critical Mobile & Tablet Performance Optimizations ---------- */
+/* Below-the-fold rendering optimization (supported in Chrome/Edge/Firefox) */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
+}
+
+/* Remove heavy continuous GPU repaints on mobile/tablet */
+@media (max-width: 1024px) {
+  .film-grain,
+  .vignette,
+  .cursor,
+  .cursor-dot,
+  #canvas-container {
+    display: none !important;
+    animation: none !important;
+  }
+
+  /* Replace expensive backdrop-filter blur on mobile/tablet GPUs */
+  .skills-cat-card,
+  .new-project-card,
+  .cert-pro-card,
+  .cert-slideshow-wrap,
+  .proj-slideshow-wrap,
+  .freelance-pro-banner,
+  .nss-dashboard-card,
+  .nss-volunteer-strip,
+  .leetcode-profile-card,
+  .resume-wrap,
+  .services-1,
+  .ftco-footer-widget,
+  .blog-entry {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Keep dark cards rich and legible without blur */
+  .skills-cat-card,
+  .new-project-card,
+  .cert-pro-card,
+  .entrance-card {
+    background: rgba(14, 14, 18, 0.94);
+  }
+}
+
+/* Even on desktop, stop infinite SVG turbulence noise repainting */
+.film-grain {
+  animation: none !important;
+  opacity: 0.02;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fx-reveal-title .fx-word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Featured Project Highlight Badge */
+.new-project-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: rgba(255, 215, 0, 0.14);
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  color: #FFD700;
+  vertical-align: middle;
+}
+
+.new-project-badge.badge-startup {
+  background: rgba(0, 229, 255, 0.12);
+  border-color: rgba(0, 229, 255, 0.5);
+  color: #00E5FF;
+}
+
+.new-project-badge.badge-featured {
+  background: rgba(138, 92, 246, 0.16);
+  border-color: rgba(167, 139, 250, 0.55);
+  color: #c4b5fd;
+}
+
+/* Quick project preview cards inside index.html Projects section */
+.featured-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 22px;
+}
+
+@media (max-width: 768px) {
+  .featured-mini-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Detailed Project Page Styling Helpers */
+.project-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin: 26px 0;
+}
+
+.project-detail-panel {
+  background: rgba(14, 14, 18, 0.88);
+  border: 1px solid rgba(255, 215, 0, 0.22);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.project-detail-panel.accent-cyan {
+  border-color: rgba(0, 229, 255, 0.28);
+}
+
+.project-detail-panel.accent-purple {
+  border-color: rgba(167, 139, 250, 0.32);
+}
+
+.project-meta-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--fx-gold);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.project-meta-value {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+body.light-theme .project-meta-value {
+  color: #0f172a;
+}
+
+.project-stat-highlight {
+  text-align: center;
+  padding: 20px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+body.light-theme .project-stat-highlight {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(197, 160, 89, 0.3);
+}
+
+.project-stat-num {
+  font-family: 'Bebas Neue', 'Poppins', sans-serif;
+  font-size: 2.4rem;
+  line-height: 1.05;
+  color: #FFD700;
+  margin-bottom: 4px;
+}
+
+body.light-theme .project-stat-num {
+  color: #b8860b;
+}
+
+.project-stat-label {
+  font-size: 0.78rem;
+  color: #bbb;
+  letter-spacing: 0.6px;
+}
+
+body.light-theme .project-stat-label {
+  color: #475569;
+}
+
+/* GitHub Link Pill in About Me */
+.about-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  background: rgba(255, 215, 0, 0.08);
+  color: #FFD700 !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none !important;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.about-github-link:hover {
+  background: #FFD700;
+  color: #000 !important;
+  transform: translateY(-2px);
+}
+
+body.light-theme .about-github-link {
+  color: #8a6500 !important;
+  border-color: #c5a059;
+  background: rgba(197, 160, 89, 0.12);
+}
+
+body.light-theme .about-github-link:hover {
+  background: #c5a059;
+  color: #fff !important;
+}
+
+/* Credential Icon Placeholder (for verified certs awaiting image scan) */
+.cert-icon-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  color: #FFD700;
+  text-align: center;
+  padding: 16px;
+}
+
+.cert-icon-placeholder i {
+  font-size: 3.2rem;
+  text-shadow: 0 0 22px rgba(255, 215, 0, 0.4);
+}
+
+.cert-icon-placeholder span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ccc;
+}
+
+body.light-theme .cert-icon-placeholder span {
+  color: #475569;
+}
+
+/* Smooth Certificate Filter Bar */
+.cert-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.cert-filter-btn {
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 0, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ccc;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cert-filter-btn:hover,
+.cert-filter-btn.active {
+  background: #FFD700;
+  color: #000;
+  border-color: #FFD700;
+}
+
+body.light-theme .cert-filter-btn {
+  color: #334155;
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(197, 160, 89, 0.4);
+}
+
+body.light-theme .cert-filter-btn.active,
+body.light-theme .cert-filter-btn:hover {
+  background: #c5a059;
+  color: #fff;
+  border-color: #c5a059;
+}
+
+.scroll-progress {
+  width: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---------- 8. Fix Section Stacking & Freelance CTA Clickability ---------- */
+.ftco-section,
+.ftco-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Original style.css set .ftco-hireme { z-index: -1 } which blocked all clicks! */
+.ftco-hireme {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: 0 !important;
+  padding: 5.5em 0 !important;
+  overflow: hidden;
+  background-color: #09090d !important;
+  background-size: cover !important;
+  background-position: center top !important;
+}
+
+.ftco-hireme::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 6, 10, 0.86), rgba(15, 12, 5, 0.78));
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.light-theme .ftco-hireme::before {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(30, 27, 18, 0.76));
+}
+
+.ftco-hireme .container {
+  position: relative;
+  z-index: 2;
+}
+
+.ftco-hireme h2 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.ftco-hireme h2 span {
+  color: #FFD700 !important;
+}
+
+.ftco-hireme p {
+  color: #e2e8f0 !important;
+}
+
+.ftco-hireme .btn {
+  position: relative;
+  z-index: 3;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* ---------- 9. Optimized Dual Mouse-Tracking Cursor (Desktop Only) ---------- */
+.cursor,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease, width 0.22s var(--fx-ease), height 0.22s var(--fx-ease),
+    margin 0.22s var(--fx-ease), background-color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cursor {
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  margin-top: -15px;
+  border: 1.5px solid rgba(255, 215, 0, 0.85);
+  background: rgba(255, 215, 0, 0.04);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.18);
+  z-index: 10000;
+}
+
+.cursor.is-visible,
+.cursor-dot.is-visible {
+  opacity: 1;
+}
+
+.cursor.hover {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-color: #FFD700;
+  background: rgba(255, 215, 0, 0.12);
+  box-shadow: 0 0 22px rgba(255, 215, 0, 0.35);
+}
+
+.cursor.is-pressed {
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  background: rgba(255, 215, 0, 0.28);
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  background: #FFD700;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+  z-index: 10001;
+}
+
+.cursor-dot.hover {
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  margin-top: -4px;
+}
+
+body.light-theme .cursor {
+  border-color: rgba(180, 134, 11, 0.9);
+  background: rgba(197, 160, 89, 0.08);
+  box-shadow: 0 0 10px rgba(180, 134, 11, 0.22);
+}
+
+body.light-theme .cursor.hover {
+  border-color: #9a7200;
+  background: rgba(197, 160, 89, 0.18);
+}
+
+body.light-theme .cursor-dot {
+  background: #9a7200;
+  box-shadow: 0 0 8px rgba(154, 114, 0, 0.55);
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 1024px) {
+  .cursor,
+  .cursor-dot {
+    display: none !important;
+  }
+}

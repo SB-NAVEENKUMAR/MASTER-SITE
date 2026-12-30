@@ -4,144 +4,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume - Naveenkumar B</title>
+    <title>Naveenkumar B - Resume | B.Tech IT</title>
+    <meta name="description" content="ATS-friendly resume of Naveenkumar B, B.Tech Information Technology student (CGPA 8.76), Software Developer, VIPS.Tech Medinix Ai Intern, and Freelancer.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sb-naveenkumar.github.io/MASTER-SITE/resume.html">
     <style>
         * {
             box-sizing: border-box;
         }
 
-        /* A4 Page Setup */
         @page {
             size: A4;
-            margin: 0;
+            margin: 10mm 12mm;
         }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            line-height: 1.4;
-            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.38;
+            color: #111111;
             margin: 0;
             padding: 0;
-            background-color: #525659;
+            background-color: #e9ecef;
         }
 
-        .page {
+        .resume-sheet {
             width: 210mm;
-            height: 297mm;
-            padding: 12mm 15mm;
-            /* Balanced margins to prevent overflow */
-            margin: 10mm auto;
-            background: white;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-            overflow: hidden;
-            /* Strict single-page enforcement */
-            display: flex;
-            flex-direction: column;
+            min-height: 297mm;
+            padding: 12mm 14mm;
+            margin: 16px auto;
+            background-color: #ffffff;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
         }
 
         header {
             text-align: center;
-            margin-bottom: 15px;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 24px;
-            color: #000;
-            letter-spacing: 1px;
-        }
-
-        .contact {
-            font-size: 12px;
-            margin-top: 4px;
-            color: #444;
-        }
-
-        h2 {
-            font-size: 14px;
-            border-bottom: 1.5px solid #444;
-            margin-top: 15px;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            padding-bottom: 2px;
-            color: #002D62;
-        }
-
-        .summary {
-            font-size: 11.5px;
-            text-align: justify;
+            border-bottom: 2px solid #111111;
+            padding-bottom: 8px;
             margin-bottom: 10px;
         }
 
-        .grid {
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
+        h1 {
+            margin: 0 0 4px 0;
+            font-size: 21pt;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #000000;
         }
 
-        .column {
-            flex: 1;
+        .headline {
+            font-size: 9.8pt;
+            font-weight: 600;
+            color: #333333;
+            margin: 0 0 5px 0;
+        }
+
+        .contact-line {
+            font-size: 8.8pt;
+            color: #222222;
+            margin: 2px 0;
+        }
+
+        .contact-line a {
+            color: #0b4f8c;
+            text-decoration: none;
+        }
+
+        .contact-line a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 10.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #0b3c6d;
+            border-bottom: 1px solid #444444;
+            padding-bottom: 2px;
+            margin: 10px 0 6px 0;
+        }
+
+        p {
+            margin: 0 0 5px 0;
+            font-size: 9.2pt;
+            text-align: left;
         }
 
         ul {
-            margin: 0;
-            padding-left: 18px;
-            font-size: 11.5px;
+            margin: 2px 0 4px 0;
+            padding-left: 16px;
+            font-size: 9.1pt;
         }
 
         li {
-            margin-bottom: 3px;
+            margin-bottom: 2.5px;
         }
 
-        .bold {
-            font-weight: bold;
-            color: #111;
+        .entry {
+            margin-bottom: 6px;
         }
 
-        .edu-item {
-            margin-bottom: 8px;
-            font-size: 11.5px;
+        .entry-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
         }
 
-        .location {
+        .entry-title {
+            font-size: 9.5pt;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .entry-date {
+            font-size: 8.8pt;
+            font-weight: 600;
+            color: #333333;
+            white-space: nowrap;
+        }
+
+        .entry-sub {
+            font-size: 8.9pt;
             font-style: italic;
-            color: #666;
-            font-size: 10.5px;
+            color: #444444;
+            margin: 1px 0 2px 0;
         }
 
-        /* Print/Download Logic */
         .controls {
             position: fixed;
-            top: 20px;
-            left: 20px;
+            top: 16px;
+            right: 16px;
+            display: flex;
+            gap: 8px;
             z-index: 100;
         }
 
         .btn {
-            background: #28a745;
-            color: white;
-            padding: 10px 20px;
+            background-color: #0b3c6d;
+            color: #ffffff;
+            padding: 9px 16px;
             border: none;
             border-radius: 4px;
             cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background-color: #495057;
+        }
+
+        @media (max-width: 820px) {
+            .resume-sheet {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 18px 16px;
+                box-shadow: none;
+            }
+            .controls {
+                position: static;
+                justify-content: center;
+                padding: 12px;
+                background: #e9ecef;
+            }
+            .entry-row {
+                flex-direction: column;
+                gap: 0;
+            }
         }
 
         @media print {
             body {
-                background: none;
+                background: #ffffff;
             }
-
-            .page {
+            .resume-sheet {
+                width: auto;
+                min-height: auto;
                 margin: 0;
+                padding: 0;
                 box-shadow: none;
-                width: 210mm;
-                height: 297mm;
             }
-
             .controls {
-                display: none;
+                display: none !important;
+            }
+            a {
+                color: #000000 !important;
+                text-decoration: none !important;
             }
         }
     </style>
@@ -150,103 +205,157 @@
 <body>
 
     <div class="controls">
-        <button class="btn" onclick="window.print()">Download A4 PDF</button>
+        <a href="index.html" class="btn btn-secondary">Back to Portfolio</a>
+        <button type="button" class="btn" onclick="window.print()">Download PDF / Print</button>
     </div>
 
-    <div class="page">
+    <main class="resume-sheet">
         <header>
             <h1>NAVEENKUMAR B</h1>
-            <div class="contact">
-                6374793361 &bull; naveenkumar.b.9009@gmail.com &bull; RANIPET 632505
-            </div>
+            <p class="headline">B.Tech Information Technology | Software Developer | React &amp; Full-Stack | Data Analytics</p>
+            <p class="contact-line">
+                +91 63747 93361 | <a href="mailto:naveenkumar.b.9009@gmail.com">naveenkumar.b.9009@gmail.com</a> | Ranipet, Tamil Nadu 632505, India
+            </p>
+            <p class="contact-line">
+                <a href="https://github.com/SB-NAVEENKUMAR?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/SB-NAVEENKUMAR</a> |
+                <a href="https://www.linkedin.com/in/naveenkumar-sb-716315305" target="_blank" rel="noopener noreferrer">linkedin.com/in/naveenkumar-sb-716315305</a> |
+                <a href="https://www.freelancer.com/u/naveenkumarb9009?sb=t" target="_blank" rel="noopener noreferrer">freelancer.com/u/naveenkumarb9009</a> |
+                <a href="https://leetcode.com/u/NAVEENKUMAR_SB/" target="_blank" rel="noopener noreferrer">leetcode.com/u/NAVEENKUMAR_SB</a>
+            </p>
         </header>
 
         <section>
             <h2>Professional Summary</h2>
-            <p class="summary">
-                Versatile developer proficient in <span class="bold">Python, Java, and SQL</span>, specializing in
-                high-performance backend architecture. Expert at leveraging <span class="bold">Data Structures and
-                    Algorithms (DSA)</span> to transform complex logic into efficient software. Currently pioneering
-                <span class="bold">secure, offline-capable AI</span> by integrating local LLMs (DeepSeek/Llama) via LM
-                Studio to ensure data privacy and system autonomy.
+            <p>
+                Results-driven B.Tech Information Technology undergraduate (CGPA: 8.76) with hands-on internship experience on the
+                Medinix Ai platform at VIPS.Tech. Skilled in Python, Java, SQL, React.js, Django, Data Analytics (Power BI, Tableau,
+                Advanced Excel), and privacy-first offline AI applications using Local LLMs. Solved 367+ algorithmic problems on LeetCode
+                and led statewide NSS environmental initiatives impacting over 5.5 Lakhs+ palm seeds.
             </p>
         </section>
 
         <section>
-            <h2>Technical Skills</h2>
-            <div class="grid">
-                <div class="column">
-                    <ul>
-                        <li><span class="bold">Languages:</span> Python (Django), Java, C, SQL, Jython.</li>
-                        <li><span class="bold">Full-Stack:</span> HTML5, CSS3, JavaScript, Django Backend.</li>
-                    </ul>
+            <h2>Internship &amp; Project Experience</h2>
+            <div class="entry">
+                <div class="entry-row">
+                    <span class="entry-title">Software Intern &ndash; Medinix Ai Platform | VIPS.Tech (Virtual Intelligence and Programming Services)</span>
+                    <span class="entry-date">Jul 2026 &ndash; Aug 2026</span>
                 </div>
-                <div class="column">
-                    <ul>
-                        <li><span class="bold">AI & Data:</span> Local LLM, Power BI, Tableau, Advanced Excel.</li>
-                        <li><span class="bold">Tools:</span> Fusion 360, BCI, OS Optimization, Git.</li>
-                    </ul>
-                </div>
+                <p class="entry-sub">Intern Completion Certificate ID: CERT1233 | Project Completion Certificate: Medinix Ai</p>
+                <ul>
+                    <li>Completed a one-month industry internship contributing to the Medinix Ai platform (July 26, 2026 &ndash; August 25, 2026).</li>
+                    <li>Awarded both Intern Completion and Project Completion Certificates for timely delivery, technical initiative, and problem solving.</li>
+                </ul>
             </div>
         </section>
 
         <section>
-            <h2>Technical Projects</h2>
-            <div class="grid">
-                <div class="column">
-                    <ul>
-                        <li><span class="bold">CarePlus (Medical AI):</span> Architecting offline-capable medical
-                            analysis tools using Local LLMs and LM Studio for privacy-first diagnostics.</li>
-                        <li><span class="bold">Big Tech Analytics:</span> Data-driven performance analysis of Google and
-                            Amazon datasets via Power BI and Tableau.</li>
-                    </ul>
+            <h2>Technical Skills</h2>
+            <ul>
+                <li><strong>Programming Languages:</strong> Python, Java, C, SQL, JavaScript (ES6+), Jython</li>
+                <li><strong>Web &amp; Frontend:</strong> React.js (Hooks, State Management, Component-Driven UI), HTML5, CSS3, Django</li>
+                <li><strong>AI &amp; Data Analytics:</strong> Local LLMs (LM Studio), Brain-Computer Interfacing (BCI), Power BI, Tableau, Advanced Excel (Formulas &amp; Functions)</li>
+                <li><strong>Databases &amp; Tools:</strong> PostgreSQL (PostGIS), SQL, Git, GitHub, Fusion 360, OS Optimization, Process Automation</li>
+                <li><strong>Core Strengths:</strong> Data Structures &amp; Algorithms (367+ LeetCode Solved), Problem Solving, Team Leadership</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="entry">
+                <div class="entry-row">
+                    <span class="entry-title">ZIYA: Real-Time Geofenced Hyper-Local MSME Service Framework</span>
+                    <span class="entry-date">Startup Plan | Hackathon 6.0</span>
                 </div>
-                <div class="column">
-                    <ul>
-                        <li><span class="bold">Management Systems:</span> Engineered Python/SQL Library and Admission
-                            automation with custom GUI workflows.</li>
-                        <li><span class="bold">Logic Tools:</span> Developed an algorithmic Logo Generator and GUI Quiz
-                            Engine using custom Python scripting.</li>
-                    </ul>
+                <p>
+                    Designed an MSME-first location-based platform using Flutter, Spring Boot/Django, and PostgreSQL with PostGIS.
+                    Prioritizes registered local shops within a 3 km radius, balances overflow jobs across nearby shops, and provides
+                    transparent dynamic escalation with low commissions. Co-developed with Karthikeyan D under mentor Mr. S. Thangavel.
+                </p>
+            </div>
+            <div class="entry">
+                <div class="entry-row">
+                    <span class="entry-title">Auto Compiler: Offline Smart Code Editor</span>
+                    <span class="entry-date">Desktop Tool</span>
                 </div>
+                <p>
+                    Built an offline code editor delivering an instant online-compiler workflow without requiring internet access or manual
+                    setup/downloads. Automatically analyzes, detects, compiles, and displays execution output inside one unified workspace.
+                </p>
+            </div>
+            <div class="entry">
+                <div class="entry-row">
+                    <span class="entry-title">CarePlus (Medical AI) &amp; Solution/24</span>
+                    <span class="entry-date">AI &amp; Full-Stack</span>
+                </div>
+                <p>
+                    CarePlus: Privacy-first offline medical analysis tool powered by Local LLMs and LM Studio.
+                    Solution/24: Django-based job search and freelance marketplace platform connecting candidates and clients.
+                </p>
+            </div>
+            <div class="entry">
+                <div class="entry-row">
+                    <span class="entry-title">Big Tech Analytics &amp; Management Automation Systems</span>
+                    <span class="entry-date">Data &amp; Software</span>
+                </div>
+                <p>
+                    Analyzed Google and Amazon datasets with Power BI, Tableau, and SQL dashboards. Engineered desktop Library Management,
+                    Hall Booking, Admission Automation, and GUI Quiz Engine tools with structured database workflows.
+                </p>
             </div>
         </section>
 
         <section>
             <h2>Education</h2>
-            <div class="edu-item">
-                <span class="bold">B.TECH in Information Technology</span> (2024–2028) | <span class="bold">CGPA:
-                    8.68</span><br>
-                Adhi College of Engineering and Technology <span class="location">| Kanchipuram, TN</span>
+            <div class="entry">
+                <div class="entry-row">
+                    <span class="entry-title">B.Tech in Information Technology | CGPA: 8.76</span>
+                    <span class="entry-date">2024 &ndash; 2028</span>
+                </div>
+                <p>Adhi College of Engineering and Technology, Kanchipuram, Tamil Nadu</p>
             </div>
-            <div class="edu-item">
-                <span class="bold">HSC</span> | Percentage: 84% <span class="location">| Govt Boys Higher Secondary
-                    School, Sholinghur</span>
+            <div class="entry">
+                <div class="entry-row">
+                    <span class="entry-title">Higher Secondary Certificate (HSC) | 84%</span>
+                    <span class="entry-date">Completed</span>
+                </div>
+                <p>Govt Boys Higher Secondary School, Sholinghur, Tamil Nadu</p>
             </div>
-            <div class="edu-item">
-                <span class="bold">SSLC</span> | Percentage: 86% <span class="location">| Government High School,
-                    Polipakkam</span>
+            <div class="entry">
+                <div class="entry-row">
+                    <span class="entry-title">Secondary School Leaving Certificate (SSLC) | 86%</span>
+                    <span class="entry-date">Completed</span>
+                </div>
+                <p>Government High School, Polipakkam, Tamil Nadu</p>
             </div>
         </section>
 
         <section>
             <h2>Certifications</h2>
-            <div class="grid">
-                <div class="column">
-                    <ul>
-                        <li><span class="bold">Brain-Computer Interfacing (BCI):</span> Tech Training.</li>
-                        <li><span class="bold">Python & MS Excel:</span> Cambridge Certified.</li>
-                    </ul>
+            <ul>
+                <li><strong>Basics of Python (Python Fundamentals)</strong> &ndash; Cambridge International Qualifications (CIQ, UK) &amp; UniAthena (ID: 3440-5888-3276)</li>
+                <li><strong>Essentials of MS Excel &ndash; Formulas and Functions</strong> &ndash; Cambridge International Qualifications (CIQ, UK) &amp; UniAthena (ID: 6110-8002-1092)</li>
+                <li><strong>Brain-Computer Interfacing (BCI)</strong> &ndash; Technical Training Certification</li>
+                <li><strong>Data Analytics Bootcamp &amp; Assessment</strong> &ndash; BTree Systems &amp; LearnTube by CareerNinja</li>
+                <li><strong>Power BI &amp; Data Tableau Workshops</strong> &ndash; Jobaaj Learnings (Premium Awards) | Credo Systemz Webinars (Power BI, Java)</li>
+                <li><strong>Ultimate Web Development Workshop</strong> &ndash; Skill Dragon | GIST National Technical Symposium (Cloud War &amp; Code Contest)</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Leadership &amp; Social Impact</h2>
+            <div class="entry">
+                <div class="entry-row">
+                    <span class="entry-title">National Service Scheme (NSS) Volunteer Leader &amp; Best Volunteer Award 2024</span>
+                    <span class="entry-date">Tamil Nadu</span>
                 </div>
-                <div class="column">
-                    <ul>
-                        <li><span class="bold">Full-Stack Dev:</span> NoviTech Intensive.</li>
-                        <li><span class="bold">Data Analytics:</span> Jobaaj Learnings / B Tree.</li>
-                    </ul>
-                </div>
+                <p>
+                    Led statewide afforestation drives planting 5.5 Lakhs+ palm seeds, 70,000+ native tree saplings, and 150+ Miyawaki
+                    mini-forests while mobilizing 1,000+ student volunteers. Honored with Best Volunteer Award 2024 (Vidhaigal Thannarva Amaippu).
+                </p>
             </div>
         </section>
-    </div>
+    </main>
 
 </body>
 

@@ -1,12 +1,12 @@
-
 (function ($) {
     "use strict";
 
-    // 1. SCROLL TO TOP BUTTON
-    // Create the button
-    $('body').append('<a href="#" id="scroll-to-top" class="dmtop global-radius"><i class="ion-ios-arrow-up"></i></a>');
+    var isTouchOrMobile = window.matchMedia('(max-width: 1024px)').matches ||
+        window.matchMedia('(pointer: coarse)').matches;
 
-    // Style it dynamically (or could be in CSS, but this keeps it self-contained)
+    // 1. SCROLL TO TOP BUTTON (passive rAF listener)
+    $('body').append('<a href="#" id="scroll-to-top" class="dmtop global-radius" aria-label="Scroll to top"><i class="ion-ios-arrow-up"></i></a>');
+
     var $btn = $('#scroll-to-top');
     $btn.css({
         'position': 'fixed',
@@ -15,43 +15,48 @@
         'z-index': '999',
         'width': '40px',
         'height': '40px',
-        'background-color': '#D4AF37', /* Gold */
+        'background-color': '#D4AF37',
         'color': '#000',
         'line-height': '40px',
         'text-align': 'center',
         'border-radius': '5px',
         'cursor': 'pointer',
         'opacity': '0',
-        'transition': 'all .3s',
+        'visibility': 'hidden',
+        'transition': 'opacity .25s ease, visibility .25s ease',
         'box-shadow': '0 2px 5px rgba(0,0,0,0.3)'
     });
 
-    // Show/Hide logic
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $btn.css({ 'opacity': '1', 'visibility': 'visible' });
-        } else {
-            $btn.css({ 'opacity': '0', 'visibility': 'hidden' });
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            window.requestAnimationFrame(function () {
+                if ((window.pageYOffset || document.documentElement.scrollTop) > 300) {
+                    $btn.css({ 'opacity': '1', 'visibility': 'visible' });
+                } else {
+                    $btn.css({ 'opacity': '0', 'visibility': 'hidden' });
+                }
+                ticking = false;
+            });
+            ticking = true;
         }
-    });
+    }, { passive: true });
 
-    // Click event
     $btn.on('click', function (e) {
         e.preventDefault();
-        $('html, body').animate({ scrollTop: 0 }, 800);
+        $('html, body').animate({ scrollTop: 0 }, 500);
         return false;
     });
 
     // 2. TYPING TEXT EFFECT
-    // We will look for elements with class 'typewrite'
     var TxtType = function (el, toRotate, period) {
         this.toRotate = toRotate;
         this.el = el;
         this.loopNum = 0;
         this.period = parseInt(period, 10) || 2000;
         this.txt = '';
-        this.tick();
         this.isDeleting = false;
+        this.tick();
     };
 
     TxtType.prototype.tick = function () {
@@ -67,8 +72,7 @@
         this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
 
         var that = this;
-        var delta = 200 - Math.random() * 100;
-
+        var delta = 140 - Math.random() * 60;
         if (this.isDeleting) { delta /= 2; }
 
         if (!this.isDeleting && this.txt === fullTxt) {
@@ -77,16 +81,15 @@
         } else if (this.isDeleting && this.txt === '') {
             this.isDeleting = false;
             this.loopNum++;
-            delta = 500;
+            delta = 400;
         }
 
-        setTimeout(function () {
-            that.tick();
-        }, delta);
+        setTimeout(function () { that.tick(); }, delta);
     };
 
-    window.onload = function () {
+    function initTypewrite() {
         var elements = document.getElementsByClassName('typewrite');
+        if (!elements.length) return;
         for (var i = 0; i < elements.length; i++) {
             var toRotate = elements[i].getAttribute('data-type');
             var period = elements[i].getAttribute('data-period');
@@ -94,60 +97,29 @@
                 new TxtType(elements[i], JSON.parse(toRotate), period);
             }
         }
-        // Inject CSS for the cursor
         var css = document.createElement("style");
         css.type = "text/css";
-        css.innerHTML = ".typewrite > .wrap { border-right: 0.08em solid #fff}";
+        css.innerHTML = ".typewrite > .wrap { border-right: 0.08em solid #FFD700}";
         document.body.appendChild(css);
-    };
+    }
 
-    // 3. 3D TILT EFFECT FOR PROJECT CARDS
-    // Simple vanilla JS implementation to avoid extra dependencies
-    $('.project').on('mousemove', function (e) {
-        const customCard = this;
-        const rect = customCard.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTypewrite);
+    } else {
+        initTypewrite();
+    }
 
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -5; // Max rotation deg
-        const rotateY = ((x - centerX) / centerX) * 5;
-
-        $(this).css({
-            'transform': `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`,
-            'transition': 'transform 0.1s ease'
+    // 3. MAGNETIC RIPPLE BUTTON EFFECT (desktop only to avoid layout thrash on touch)
+    if (!isTouchOrMobile) {
+        $('.btn-primary, .btn-secondary').on('mouseenter', function (e) {
+            var parentOffset = $(this).offset();
+            if (!parentOffset) return;
+            var relX = e.pageX - parentOffset.left;
+            var relY = e.pageY - parentOffset.top;
+            $(this).find(".su_button_circle").remove();
+            $(this).prepend("<span class='su_button_circle'></span>");
+            $(this).find(".su_button_circle").css({ left: relX, top: relY }).addClass("explode-circle");
         });
-    });
-
-    $('.project').on('mouseleave', function () {
-        $(this).css({
-            'transform': 'perspective(1000px) rotateX(0) rotateY(0) scale(1)',
-            'transition': 'transform 0.5s ease'
-        });
-    });
-
-    // 4. MAGNETIC RIPPLE BUTTON EFFECT
-    $('.btn-primary, .btn-secondary').on('mouseenter', function (e) {
-        var parentOffset = $(this).offset();
-        var relX = e.pageX - parentOffset.left;
-        var relY = e.pageY - parentOffset.top;
-        $(this).prev(".su_button_circle").remove();
-        $(this).find(".su_button_circle").remove();
-        $(this).prepend("<span class='su_button_circle'></span>");
-        $(this).find(".su_button_circle").removeClass("desplode-circle");
-        $(this).find(".su_button_circle").css({ left: relX, top: relY });
-        $(this).find(".su_button_circle").addClass("explode-circle");
-    });
-
-    $('.btn-primary, .btn-secondary').on('mouseleave', function (e) {
-        var parentOffset = $(this).offset();
-        var relX = e.pageX - parentOffset.left;
-        var relY = e.pageY - parentOffset.top;
-        $(this).find(".su_button_circle").css({ left: relX, top: relY });
-        $(this).find(".su_button_circle").removeClass("explode-circle");
-        $(this).find(".su_button_circle").addClass("desplode-circle");
-    });
+    }
 
 })(jQuery);
